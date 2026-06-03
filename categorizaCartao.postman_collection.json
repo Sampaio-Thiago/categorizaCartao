@@ -1,0 +1,288 @@
+{
+  "info": {
+    "name": "Categoriza Cartão API",
+    "description": "Collection para testar a API de propostas de cartão de crédito",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "propostaId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "✅ Oferta A — Aprovada (CASHBACK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 201', () => pm.response.to.have.status(201));",
+              "pm.test('Proposta aprovada', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.eql('APROVADA');",
+              "    pm.collectionVariables.set('propostaId', body.id);",
+              "});",
+              "pm.test('CASHBACK ativado', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.beneficiosAtivados).to.include('CASHBACK');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/propostas",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomeCliente\": \"Maria Souza\",\n  \"cpf\": \"111.222.333-44\",\n  \"renda\": 2000.00,\n  \"tipoOferta\": \"A\",\n  \"beneficiosSolicitados\": [\"CASHBACK\"]\n}"
+        }
+      }
+    },
+    {
+      "name": "✅ Oferta B — Aprovada (CASHBACK + SALA_VIP)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 201', () => pm.response.to.have.status(201));",
+              "pm.test('Proposta aprovada', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.eql('APROVADA');",
+              "});",
+              "pm.test('CASHBACK e SALA_VIP ativados', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.beneficiosAtivados).to.include.members(['CASHBACK', 'SALA_VIP']);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/propostas",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomeCliente\": \"Carlos Mendes\",\n  \"cpf\": \"222.333.444-55\",\n  \"renda\": 20000.00,\n  \"investimentos\": 8000.00,\n  \"tipoOferta\": \"B\",\n  \"beneficiosSolicitados\": [\"CASHBACK\", \"SALA_VIP\"]\n}"
+        }
+      }
+    },
+    {
+      "name": "✅ Oferta C — Aprovada (todos os benefícios)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 201', () => pm.response.to.have.status(201));",
+              "pm.test('Proposta aprovada', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.eql('APROVADA');",
+              "});",
+              "pm.test('Todos os benefícios ativados', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.beneficiosAtivados).to.include.members(['PONTOS', 'SALA_VIP', 'SEGURO_VIAGEM']);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/propostas",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomeCliente\": \"Ana Paula Ferreira\",\n  \"cpf\": \"333.444.555-66\",\n  \"renda\": 60000.00,\n  \"investimentos\": 15000.00,\n  \"tempoContaCorrenteAnos\": 5,\n  \"tipoOferta\": \"C\",\n  \"beneficiosSolicitados\": [\"PONTOS\", \"SALA_VIP\", \"SEGURO_VIAGEM\"]\n}"
+        }
+      }
+    },
+    {
+      "name": "✅ Oferta C — Benefício SALA_VIP removido (Oferta A não permite)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 201', () => pm.response.to.have.status(201));",
+              "pm.test('Proposta aprovada mas SALA_VIP removido', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.eql('APROVADA');",
+              "    pm.expect(body.beneficiosAtivados).to.not.include('SALA_VIP');",
+              "    pm.expect(body.beneficiosAtivados).to.include('CASHBACK');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/propostas",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomeCliente\": \"Lucas Lima\",\n  \"cpf\": \"444.555.666-77\",\n  \"renda\": 3000.00,\n  \"tipoOferta\": \"A\",\n  \"beneficiosSolicitados\": [\"CASHBACK\", \"SALA_VIP\"]\n}"
+        }
+      }
+    },
+    {
+      "name": "❌ Rejeitada — Renda insuficiente para Oferta B",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 201', () => pm.response.to.have.status(201));",
+              "pm.test('Proposta rejeitada', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.eql('REJEITADA');",
+              "    pm.expect(body.motivoRejeicao).to.include('Oferta B');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/propostas",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomeCliente\": \"Pedro Costa\",\n  \"cpf\": \"555.666.777-88\",\n  \"renda\": 5000.00,\n  \"investimentos\": 1000.00,\n  \"tipoOferta\": \"B\",\n  \"beneficiosSolicitados\": [\"CASHBACK\"]\n}"
+        }
+      }
+    },
+    {
+      "name": "❌ Rejeitada — Renda insuficiente para Oferta C",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 201', () => pm.response.to.have.status(201));",
+              "pm.test('Proposta rejeitada', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.eql('REJEITADA');",
+              "    pm.expect(body.motivoRejeicao).to.include('Oferta C');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/propostas",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomeCliente\": \"Fernanda Rocha\",\n  \"cpf\": \"666.777.888-99\",\n  \"renda\": 30000.00,\n  \"tempoContaCorrenteAnos\": 1,\n  \"tipoOferta\": \"C\",\n  \"beneficiosSolicitados\": [\"PONTOS\"]\n}"
+        }
+      }
+    },
+    {
+      "name": "❌ Erro 422 — CASHBACK e PONTOS juntos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 422', () => pm.response.to.have.status(422));",
+              "pm.test('Mensagem de conflito', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.mensagem).to.include('mutuamente exclusivos');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/propostas",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomeCliente\": \"Roberto Neves\",\n  \"cpf\": \"777.888.999-00\",\n  \"renda\": 5000.00,\n  \"tipoOferta\": \"A\",\n  \"beneficiosSolicitados\": [\"CASHBACK\", \"PONTOS\"]\n}"
+        }
+      }
+    },
+    {
+      "name": "❌ Erro 400 — Dados inválidos (CPF e renda ausentes)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400', () => pm.response.to.have.status(400));",
+              "pm.test('Erros de validação detalhados', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.detalhes).to.be.an('array').that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/propostas",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomeCliente\": \"Teste Invalido\",\n  \"tipoOferta\": \"A\",\n  \"beneficiosSolicitados\": [\"CASHBACK\"]\n}"
+        }
+      }
+    },
+    {
+      "name": "🔍 Consultar proposta por ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Histórico de eventos presente', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.historico).to.be.an('array').that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/propostas/{{propostaId}}"
+      }
+    },
+    {
+      "name": "❌ Erro 404 — Proposta não encontrada",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 404', () => pm.response.to.have.status(404));",
+              "pm.test('Mensagem de não encontrado', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.mensagem).to.include('não encontrada');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/propostas/99999"
+      }
+    }
+  ]
+}

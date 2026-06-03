@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.categorizacartao.application.usecase.ProcessarPropostaUseCaseImplTest
+-------------------------------------------------------------------------------
+Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.257 s -- in com.categorizacartao.application.usecase.ProcessarPropostaUseCaseImplTest

@@ -1,0 +1,12 @@
+com\categorizacartao\domain\service\ElegibilidadeServiceTest$OfertaB.class
+com\categorizacartao\application\usecase\ConsultarPropostaUseCaseImplTest.class
+com\categorizacartao\application\usecase\ProcessarPropostaUseCaseImplTest$Elegibilidade.class
+com\categorizacartao\domain\service\ElegibilidadeServiceTest$ValidarConflito.class
+com\categorizacartao\application\usecase\ProcessarPropostaUseCaseImplTest$ConflitosBeneficios.class
+com\categorizacartao\application\usecase\ProcessarPropostaUseCaseImplTest.class
+com\categorizacartao\CategorizaCartaoApplicationTests.class
+com\categorizacartao\application\usecase\ProcessarPropostaUseCaseImplTest$Aprovacao.class
+com\categorizacartao\domain\service\ElegibilidadeServiceTest$OfertaA.class
+com\categorizacartao\domain\service\ElegibilidadeServiceTest$FiltrarBeneficios.class
+com\categorizacartao\domain\service\ElegibilidadeServiceTest$OfertaC.class
+com\categorizacartao\domain\service\ElegibilidadeServiceTest.class

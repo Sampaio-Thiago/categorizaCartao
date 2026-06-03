@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.categorizacartao.domain.service.ElegibilidadeServiceTest
+-------------------------------------------------------------------------------
+Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.170 s -- in com.categorizacartao.domain.service.ElegibilidadeServiceTest
