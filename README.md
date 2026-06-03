@@ -50,14 +50,32 @@ A camada `domain` não conhece nenhuma outra camada. Os casos de uso em `applica
 
 ## Executando o projeto
 
-**Pré-requisito:** Java 21 e Maven instalados.
+### Com Docker (recomendado)
+
+**Pré-requisito:** Docker e Docker Compose instalados.
 
 ```bash
 # Clonar o repositório
 git clone https://github.com/Sampaio-Thiago/categorizaCartao.git
 cd categorizaCartao
 
-# Subir a aplicação
+# Build e subir
+docker compose up --build
+
+# Rodar em background
+docker compose up --build -d
+
+# Parar
+docker compose down
+```
+
+### Sem Docker
+
+**Pré-requisito:** Java 21 e Maven instalados.
+
+```bash
+git clone https://github.com/Sampaio-Thiago/categorizaCartao.git
+cd categorizaCartao
 mvn spring-boot:run
 ```
 
